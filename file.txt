@@ -1,0 +1,45 @@
+hey chatgpt i want to larn to write springboot code by tonight the various concepts its have becoz i have evaluation tomorrow would you like me to learn one by one concept and at the end of the eaach concept kindly give me quetion i will wrote code for that give 5 questions each and make my errors correct and also i want to add that my evaluation is based on enterprise application
+
+
+
+🧩 Learning Path
+Step	Topic	What You’ll Learn	Focus for Enterprise Apps
+1	Spring Boot Basics	Structure, Annotations, Application startup	Entry point & configuration
+2	REST Controllers	@RestController, endpoints, HTTP methods	APIs for enterprise modules
+3	Dependency Injection & Beans	@Autowired, @Service, @Component	Layered architecture
+4	JPA & Hibernate	@Entity, @Repository, database access	Persistent data layer
+5	JPQL & Spring Data Queries	Custom queries using @Query	Business-specific data logic
+6	Exception Handling	Global and local exception handlers	Stable enterprise-grade APIs
+7	Validation & DTOs	@Valid, @NotNull, DTO mapping	Clean API input/output
+8	Service Layer + Transaction Mgmt	@Transactional, service logic	Enterprise service design
+9	Testing & Postman practice	Unit tests / API tests	Demonstrate app correctness
+
+
+
+
+package com.hexa.pay.repository;
+
+import com.hexa.pay.model.Payment;
+import com.hexa.pay.enums.PaymentMode;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+import java.time.LocalDate;
+import java.util.List;
+
+@Repository
+public interface PaymentRepository extends JpaRepository<Payment, Integer> {
+
+    @Query("SELECT p FROM Payment p " +
+           "WHERE p.customer.customerId = :customerId " +
+           "AND p.mode = :mode " +
+           "AND p.createdAt < :date " +
+           "AND p.amount > :amount")
+    List<Payment> findByCustomerCustomerIdAndModeAndCreatedAtBeforeAndAmountGreaterThan(
+            @Param("customerId") int customerId,
+            @Param("mode") PaymentMode mode,
+            @Param("date") LocalDate date,
+            @Param("amount") double amount
+    );
+}
